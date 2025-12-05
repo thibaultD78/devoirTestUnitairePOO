@@ -28,6 +28,6 @@ public class Developpeur implements ISalaire,Comparable<Developpeur> {
 
     @Override
     public int compareTo(Developpeur o) {
-        return Double.compare(this.calculerSalaire(),o.calculerSalaire());;
+        return Double.compare(this.calculerSalaire(),o.calculerSalaire());
     }
 }
