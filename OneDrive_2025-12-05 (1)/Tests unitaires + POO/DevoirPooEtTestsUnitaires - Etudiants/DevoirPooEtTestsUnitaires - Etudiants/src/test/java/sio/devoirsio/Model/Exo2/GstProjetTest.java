@@ -3,6 +3,8 @@ package sio.devoirsio.Model.Exo2;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 class GstProjetTest {
 
     GstProjet gstProjet;
@@ -36,9 +38,15 @@ class GstProjetTest {
     void getNbTachesDevPriorite()
     {
         //Cas n°1 : Avec une priorité "Basse" pour le développeur 1
+        int result = gstProjet.getNbTachesDevPriorite(developpeur1, "Basse");
+
+        assertEquals(0, result);
 
 
         //Cas n°2 : Avec une priorité "Urgente" pour le développeur 2
+        int result2 = gstProjet.getNbTachesDevPriorite(developpeur2, "Urgente");
+
+        assertEquals(2, result2);
 
     }
 }

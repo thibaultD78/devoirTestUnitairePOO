@@ -3,6 +3,8 @@ package sio.devoirsio.Model.Exo2;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 class ProjetTest {
 
     Projet projet1;
@@ -30,10 +32,16 @@ class ProjetTest {
     void projetTermine()
     {
         // Cas n°1 : le projet 1 n'est pas terminé
-
+        boolean result =projet1.projetTermine();
+        assertEquals(false, result);
 
         // Cas n°2 : le projet 1 est terminé
         // Modifier les tâches 1 et 2 afin qu'elles soient terminées
+        tache1.setEstTerminee(true);
+        tache2.setEstTerminee(true);
+
+        boolean result2 =projet1.projetTermine();
+        assertEquals(true, result2);
 
     }
 
@@ -41,14 +49,20 @@ class ProjetTest {
     void avancementProjet()
     {
         //Cas n°1 : 33.33% pour le projet 1
-
+        double result =projet1.avancementProjet();
+        assertEquals(33.33, result);
 
         //Cas n°2 : 66.67% pour le projet 1
         // Modifier la tâche 1 pour qu'elle soit terminée
-
+        tache1.setEstTerminee(true);
+        double result2 =projet1.avancementProjet();
+        assertEquals(66.67, result2);
 
         //Cas n°3 : 100% pour le projet 1
         // Modifier la tâche 2 pour qu'elle soit terminée
+        tache2.setEstTerminee(true);
+        double result3 =projet1.avancementProjet();
+        assertEquals(100, result3);
 
     }
 }
